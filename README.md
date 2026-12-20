@@ -1,38 +1,40 @@
 # Emberdeep: The Sunken Citadel
 
-A standalone, original browser dungeon crawler inspired by isometric action adventures. It uses only HTML, CSS, Canvas, and built-in Web Audio: no game engine, downloads, or external assets are required. A separate Godot experiment exists in the parent project folder but is not required; the supported game is `index.html`.
+A standalone, original browser dungeon action game built with HTML, CSS, Canvas, and Web Audio. No game engine, asset downloads, or build step is required. The supported game is `index.html`.
 
 ## Play
 
-Open `index.html` in Chrome and click **Begin the descent**. Music begins after that first click. The run has three floors with two encounters each. Clear both encounters, choose a boon, and descend through the portal. Defeat the Ash Warden on floor three to win.
+Open `index.html` in Chrome and click **Begin the descent**. Music begins after the click. Clear the encounters on floors one and two, pick one boon after each floor, and descend. Floor three is the Ash Warden boss fight. After defeating it, collect the legendary Wardenbreaker and reach the glowing manor gate; press E nearby to escape and claim your run reward.
 
 ## Controls
 
-- **WASD / arrow keys:** move. Diagonal movement is normalized and movement stays within the room.
-- **Mouse:** aim; **left click:** three-step blade combo; **right click** or **F:** fire an aimed bolt.
-- **Space:** dodge in the direction held when you press it; with no movement input, dodge toward your aim. Direction stays locked during the roll.
-- **Q:** use a healing potion when injured. **1:** Frost Ring; **2:** Heart Pulse; **3:** Chain Arc.
-- **E:** descend when the room is clear. **Esc:** pause/resume. **M:** toggle the original synthesized score.
+- **WASD / arrow keys:** move. Diagonal movement is normalized and the hero stays in the room.
+- **Mouse:** aim; **left click:** three-step blade combo; **right click** or **F:** fire an aimed bow bolt.
+- **Space:** dodge in the direction held when pressed; with no movement input, dodge toward aim. Direction is locked during the roll. Dodge energy regenerates.
+- **Q:** use a healing potion while hurt. **1:** Frost Ring; **2:** Heart Pulse; **3:** Chain Arc.
+- **E:** descend or escape when near an open gate. **Esc:** pause/resume. **M:** toggle music.
 
-## What is in the run
+## Features
 
-The run contains a melee raider, a ranged archer with a visible targeting lane, a heavy bruiser with a slower area warning, a healer that restores allies, and the Ash Warden boss. Foes drop gold and occasional relic shards. Floor rewards let you choose weapon damage, armor/health, or bow power. There are hit flashes, impact sparks, knockback, dodge invulnerability, health/potion HUD, ability cooldowns, a pause flow, a win/defeat screen, and a local best-floor record.
+- Three distinct floors with different original musical motifs, encounter mixes, lighting, and a dedicated boss score on the final floor.
+- Five enemy roles: melee raider, ranged archer, heavy bruiser, healer, and Ash Warden boss. The archer marks a firing lane; melee enemies show area warnings before striking.
+- Weapons begin with the Wayfarer Blade. Enemies can drop stronger weapons; pickups automatically equip a damage upgrade. The boss drops the legendary Wardenbreaker.
+- Gold, relic shards, floor reward choices, level-ups, three artifacts, healing potions, hit feedback, pause, escape, win/defeat screens, and local best-run tracking.
+- Original synthesized score and sound effects generated with Web Audio. Audio starts after the start-button click and can be muted with M; visual telegraphs keep attacks readable without sound.
 
-Music and sound are generated in the browser from original oscillator tones. Audio starts after the player clicks the start button and can be muted with M. All attacks have visual warnings, so sound is optional.
+## Publish with GitHub Pages
 
-## Share online
+Put `index.html` at the repository root, commit and push, then select **Settings → Pages → Deploy from a branch → main → /(root)**. Wait for the Pages workflow to show a green check before opening `https://quantum-shadow911.github.io/Dungeons-Game/`.
 
-To publish through GitHub Pages, place `index.html` at the root of the repository, commit and push it, then open **Settings → Pages** and choose **Deploy from a branch → main → /(root)**. The browser link will be `https://quantum-shadow911.github.io/Dungeons-Game/` after Pages reports deployment complete.
+## Repeatable checks
 
-## Manual test route
+1. Load the page and confirm the title screen appears. Click Begin; verify floor one starts and music plays.
+2. Aim while moving, use the blade combo and bow, and confirm hit reactions. Kill foes and pick up a better weapon.
+3. Dodge through the melee warning and sideways from the archer lane. Let an enemy hit you, then use Q. At full health, a potion must not be spent.
+4. Use all three numbered relics, then use each floor’s reward screen to choose a boon.
+5. Reach floor three. Defeat the Ash Warden, collect the legendary weapon, walk to the glowing gate, and press E to escape.
+6. Check Esc pause/resume, M mute/unmute, and retry after both victory and defeat.
 
-1. Move in a diagonal and aim at a different enemy; the blade and bow should follow the pointer.
-2. When the raider or bruiser shows its red warning area, dodge through the attack. Check that the same roll direction holds if the mouse moves.
-3. Watch the archer’s blue lane and sidestep it; let an enemy hit you, then use Q while hurt. At full health, the potion should remain unused.
-4. Use each numbered relic and observe its effect and cooldown. The heart pulse should not spend cooldown at full health.
-5. Find the healer and interrupt it; defeat the room, choose a boon, then press E at the portal.
-6. Reach floor three, defeat the Ash Warden, and verify the clear screen. Esc pauses and resumes; M toggles music.
+## Limits
 
-## Current limits
-
-This is a focused, single-player browser game with three hand-built encounter sets, not a procedural campaign. Controller, touch controls, online save sync, inventory screens, and voice/audio recordings are out of scope. The best-floor marker is stored locally in the current browser.
+This is a fixed three-floor browser campaign, not a procedural or 3D game. Controller and touch controls, online save sync, inventory screens, and recorded audio are not implemented. Best-run progress is stored locally in the browser when storage is available. A separate Godot experiment exists in the parent project folder but is not needed for this game.

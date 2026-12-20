@@ -1,36 +1,35 @@
-# Dungeons Game — Stage 1
+# Dungeons: First Descent
 
-A Godot 4 prototype for the first requested stage: isometric follow camera, mouse aiming, movement, dodge i-frames, melee combo, ranged bolt, three cooldown artifacts, health/potions, hit flash, hitstop, and training dummies.
+The supported playable version is a standalone browser game in `index.html`. It needs no engine or libraries. The older Godot files are retained as an experimental prototype and are not required to play or publish the browser game.
 
-## Run
+## Play locally
 
-1. Install Godot 4.x.
-2. Import this folder by opening `project.godot` in Godot.
-3. Press **F6** or **F5** to run the training arena.
+Open `index.html` in Chrome. Click the game or press Enter to start. If your browser blocks local file behavior, use GitHub Pages after publishing as below.
+
+## Publish with GitHub Pages
+
+1. Put `index.html` in the root of the `Dungeons-Game` repository.
+2. Commit and push it with GitHub Desktop.
+3. In GitHub, open **Settings → Pages**. Choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+4. Wait for the Pages deployment to finish. The game URL is `https://quantum-shadow911.github.io/Dungeons-Game/`.
 
 ## Controls
 
-| Input | Action |
-| --- | --- |
-| WASD / arrows | Move |
-| Mouse | Aim |
-| Left click | 3-hit melee combo; third hit knocks targets back and triggers hitstop |
-| Right click | Ranged bolt (14 unit targeting range, short cooldown) |
-| Space | Dodge roll with 0.42 seconds of invulnerability |
-| Q | Drink one of three healing potions |
-| 1 | Shockwave, damages and knocks back nearby dummies |
-| 2 | Healing pulse, restores 35 health |
-| 3 | Arcane burst, damages nearby dummies |
+- **WASD / arrow keys:** move. Movement is normalized; the arena has bounds.
+- **Mouse:** aim. **Left click:** melee combo. **Right click:** arc bolt.
+- **Space:** dodge in the current movement direction; with no movement input it dodges toward the aim direction. Direction is locked for the roll.
+- **Q:** drink a potion when hurt. **1:** shockwave. **2:** healing pulse. **3:** arcane burst.
+- **Enter:** start or restart. Clicking the canvas also starts/restarts.
 
-## Stage 1 test route
+## Play loop and current limits
 
-1. Move around the arena and verify the camera follows smoothly while the avatar turns toward the mouse.
-2. Left-click a nearby dummy repeatedly. The combo counter cycles through three attacks; the finisher pushes targets and briefly slows time.
-3. Right-click while facing a dummy inside the arena. The blue bolt should travel to the target and its health should update in the feedback line.
-4. Press Space while testing the dummy area. The player gets a short dodge window; the current training dummies do not attack yet, so the i-frame state is shown as feedback.
-5. Press 1, 2, and 3 and confirm their ring effects, target damage/heal, and cooldown labels.
-6. Press Q after taking damage in a future combat stage; potions are wired now, and healing can be checked by calling the player damage action in the debugger.
+Start in the arena, learn controls from the HUD, and defeat the red raider. It approaches, shows a red danger circle before striking, then recovers. Dodge during the warning. Defeating it clears the room; being hit down to zero health ends the run. Restart with Enter or a click. Training dummies are optional targets for practicing attacks. Controller, touch, audio, inventory, procedural levels, and save/load are not implemented.
 
-## Scope
+## Repeatable checks
 
-The repository was empty, so this starts with Godot 4 and procedural placeholder geometry. Enemy attacks, dungeon generation, gear, camp, save/load, and production audio/art are later stages. Dummies reset their health at zero so the combat loop remains testable.
+1. Move diagonally and verify speed stays consistent and the player remains inside the room.
+2. Move while aiming at the raider, attack, and confirm the visible facing marker and attack follow the mouse.
+3. Start a dodge, move the mouse during it, and confirm the roll direction stays fixed; dodge through the raider's red windup to check invulnerability.
+4. Let the raider hit you to check health loss; use a potion while hurt, then try at full health and confirm it is not consumed.
+5. Use each numbered ability and confirm its visible effect and cooldown; try again before cooldown ends.
+6. Defeat the raider to see the clear screen, then restart. Let it defeat you to see the retry screen.

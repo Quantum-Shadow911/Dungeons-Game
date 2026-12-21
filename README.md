@@ -1,40 +1,59 @@
 # Emberdeep: The Sunken Citadel
 
-A standalone, original browser dungeon action game built with HTML, CSS, Canvas, and Web Audio. No game engine, asset downloads, or build step is required. The supported game is `index.html`.
+Emberdeep is a self-contained browser action adventure made with HTML, Canvas, and Web Audio. The game has no engine, downloads, or build step. Its art and music are generated in the page.
 
-## Play
+## Play it
 
-Open `index.html` in Chrome and click **Begin the descent**. Music begins after the click. Clear the encounters on floors one and two, pick one boon after each floor, and descend. Floor three is the Ash Warden boss fight. After defeating it, collect the legendary Wardenbreaker and reach the glowing manor gate; press E nearby to escape and claim your run reward.
+Open `index.html` in Chrome and select **Enter the manor**. Music starts after that click so the browser can enable sound.
+
+The campaign has six progressively harder dungeon floors, then a separate Ash Warden boss arena. After the Warden falls, the game switches to a playable sunrise meadow and victory scene.
 
 ## Controls
 
-- **WASD / arrow keys:** move. Diagonal movement is normalized and the hero stays in the room.
-- **Mouse:** aim; **left click:** three-step blade combo; **right click** or **F:** fire an aimed bow bolt.
-- **Space:** dodge in the direction held when pressed; with no movement input, dodge toward aim. Direction is locked during the roll. Dodge energy regenerates.
-- **Q:** use a healing potion while hurt. **1:** Frost Ring; **2:** Heart Pulse; **3:** Chain Arc.
-- **E:** descend or escape when near an open gate. **Esc:** pause/resume. **M:** toggle music.
+- **WASD / arrow keys:** move
+- **Mouse:** aim
+- **Left click:** blade combo
+- **Right click / F:** bow
+- **Space:** dodge in the direction held; with no movement input, dodge toward aim
+- **Q:** potion
+- **1 / 2 / 3:** Frost Ring, Heart Pulse, and Chain Arc
+- **E:** interact with braziers or an open floor gate
+- **Esc:** pause or resume
+- **M:** mute or unmute music
 
-## Features
+Touch buttons appear on narrow screens. The title screen lets you choose an avatar look, difficulty, longer warning assistance, and audio/visual settings.
 
-- Three distinct floors with different original musical motifs, encounter mixes, lighting, and a dedicated boss score on the final floor.
-- Five enemy roles: melee raider, ranged archer, heavy bruiser, healer, and Ash Warden boss. The archer marks a firing lane; melee enemies show area warnings before striking.
-- Weapons begin with the Wayfarer Blade. Enemies can drop stronger weapons; pickups automatically equip a damage upgrade. The boss drops the legendary Wardenbreaker.
-- Gold, relic shards, floor reward choices, level-ups, three artifacts, healing potions, hit feedback, pause, escape, win/defeat screens, and local best-run tracking.
-- Original synthesized score and sound effects generated with Web Audio. Audio starts after the start-button click and can be muted with M; visual telegraphs keep attacks readable without sound.
+## What is in the game
 
-## Publish with GitHub Pages
+- **Six floors:** Flooded Gatehouse, Sunken Barracks, Drowned Archives, Ember Foundry, Obsidian Crypt, and Warden’s Keep. Each has its own palette, encounter, objective, and music.
+- **Final boss arena:** the Ash Warden has three phases, poise, a slam shockwave, an ember fan, a charge, cinder-thralls, and temporary fire patches. Its warnings match the attack hit areas.
+- **Enemy roles:** drowned raider, skeletal archer, brute, cultist healer, cave bat, armored knight, ember wraith, stone golem, and cinder-thrall. Floors three and five have mini-bosses.
+- **Combat feedback:** attack commitment, hitstop, knockback, hit numbers, damage flashes, dodge i-frames, a short recovery, and a rewarded perfect dodge.
+- **Loot and progression:** start with the Wayfarer Longsword, collect stronger drops, level up, choose boons between floors, and spend gold on potions, weapon upgrades, or armor.
+- **Game feel:** pathfinding around room props, enemy/player separation, a scrolling objective and minimap, custom avatar looks, a visible cloth cape, animated creatures, hit reactions, and persistent local records.
+- **Audio:** original generated music for each floor, a boss theme, and an upbeat major-key escape theme. Synthesized effects include steel, stone, bow, water, footsteps, healing, and bells. Master, music, and effects volumes are separate.
+- **Ending:** the boss music crossfades when the Warden falls. The hero walks down the meadow path; villagers, birds, sunrise light, drifting pollen, fireworks, and the escape chest appear outside.
 
-Put `index.html` at the repository root, commit and push, then select **Settings → Pages → Deploy from a branch → main → /(root)**. Wait for the Pages workflow to show a green check before opening `https://quantum-shadow911.github.io/Dungeons-Game/`.
+## Run the checks
 
-## Repeatable checks
+With Node.js installed, run:
 
-1. Load the page and confirm the title screen appears. Click Begin; verify floor one starts and music plays.
-2. Aim while moving, use the blade combo and bow, and confirm hit reactions. Kill foes and pick up a better weapon.
-3. Dodge through the melee warning and sideways from the archer lane. Let an enemy hit you, then use Q. At full health, a potion must not be spent.
-4. Use all three numbered relics, then use each floor’s reward screen to choose a boon.
-5. Reach floor three. Defeat the Ash Warden, collect the legendary weapon, walk to the glowing gate, and press E to escape.
-6. Check Esc pause/resume, M mute/unmute, and retry after both victory and defeat.
+```sh
+node tests/check.cjs
+```
+
+This extracts the page’s inline script into a temporary file for `node --check`, then runs headless logic checks for pause timers, pointer aim, combo expiration, healer range and line of sight, attack radii, dodge timing, mini-boss spawns, cinder rendering, the boss duration estimate, and the full six-floor gate/reward progression, ending transition, victory rendering, and defeat record saving.
+
+## GitHub Pages
+
+To publish the game, place `index.html` at the repository root and enable **Settings → Pages → Deploy from a branch → main → /(root)**. Once the Pages build is green, open:
+
+<https://quantum-shadow911.github.io/Dungeons-Game/>
+
+GitHub Pages updates only after the new files are pushed to the repository. Opening a local `index.html` works without that step.
 
 ## Limits
 
-This is a fixed three-floor browser campaign, not a procedural or 3D game. Controller and touch controls, online save sync, inventory screens, and recorded audio are not implemented. Best-run progress is stored locally in the browser when storage is available. A separate Godot experiment exists in the parent project folder but is not needed for this game.
+This is a stylized 2D Canvas game, not a 3D or photorealistic game. Its creatures, hero, rooms, lighting, particles, and music are procedural original creations, so the visuals cannot match a large commercial game’s detailed 3D models and animations. The included automated checks cover gameplay logic and rendering references; a full hand-played campaign on multiple browsers and devices has not been completed here. Saved records stay in the current browser’s local storage.
+
+The unused Godot prototype is kept separately in `godot-prototype/` and is not needed to play the browser version.

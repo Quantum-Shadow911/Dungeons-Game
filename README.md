@@ -21,7 +21,7 @@ The campaign has six progressively harder dungeon floors, then a separate Ash Wa
 - **Esc:** pause or resume
 - **M:** mute or unmute music
 
-Touch buttons appear on narrow screens. The title screen lets you choose an avatar look, difficulty, longer warning assistance, and audio/visual settings.
+Touch buttons appear in a separate control strip below the playfield on narrow screens. The title screen lets you choose an avatar look, difficulty, longer warning assistance, and audio/visual settings.
 
 ## What is in the game
 
@@ -30,7 +30,7 @@ Touch buttons appear on narrow screens. The title screen lets you choose an avat
 - **Enemy roles:** drowned raider, skeletal archer, brute, cultist healer, cave bat, armored knight, ember wraith, stone golem, and cinder-thrall. Floors three and five have mini-bosses.
 - **Combat feedback:** attack commitment, hitstop, knockback, hit numbers, damage flashes, dodge i-frames, a short recovery, and a rewarded perfect dodge.
 - **Loot and progression:** start with the Wayfarer Longsword, collect stronger drops, level up, choose boons between floors, and spend gold on potions, weapon upgrades, or armor.
-- **Game feel:** pathfinding around room props, enemy/player separation, a scrolling objective and minimap, custom avatar looks, a visible cloth cape, animated creatures, hit reactions, and persistent local records.
+- **Game feel:** a skewed isometric room view with upright projected characters, bevel-shaded masonry, floor-specific stone details and lighting, pathfinding around props, enemy/player separation, a scrolling objective and minimap, selectable avatar looks, a moving cloth cape, animated attack/death poses, hit reactions, and persistent local records.
 - **Audio:** original generated music for each floor, a boss theme, and an upbeat major-key escape theme. Synthesized effects include steel, stone, bow, water, footsteps, healing, and bells. Master, music, and effects volumes are separate.
 - **Ending:** the boss music crossfades when the Warden falls. The hero walks down the meadow path; villagers, birds, sunrise light, drifting pollen, fireworks, and the escape chest appear outside.
 
@@ -54,6 +54,6 @@ GitHub Pages updates only after the new files are pushed to the repository. Open
 
 ## Limits
 
-This is a stylized 2D Canvas game, not a 3D or photorealistic game. Its creatures, hero, rooms, lighting, particles, and music are procedural original creations, so the visuals cannot match a large commercial game’s detailed 3D models and animations. The included automated checks cover gameplay logic and rendering references; a full hand-played campaign on multiple browsers and devices has not been completed here. Saved records stay in the current browser’s local storage.
+This is a stylized 2D Canvas game, not a 3D or photorealistic game. Its creatures, hero, rooms, lighting, particles, and music are procedural original creations, so the visuals cannot match a large commercial game’s detailed 3D models and animations. The headless Node checks pass for syntax, combat rules, six-floor progression, rendering calls, and the ending. I could not hand-play the campaign in Chrome during this session because computer-browser access was blocked; automated checks do not replace a full playthrough. Saved records stay in the current browser’s local storage.
 
 The unused Godot prototype is kept separately in `godot-prototype/` and is not needed to play the browser version.

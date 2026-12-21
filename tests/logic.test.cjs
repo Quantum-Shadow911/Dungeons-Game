@@ -39,6 +39,9 @@ const sandbox = {
 vm.runInNewContext(script, sandbox, { timeout: 3000 });
 const game = window.__emberdeepTest;
 assert.ok(game, 'game script boots and publishes QA hooks');
+const isoSample = game.worldScreen(522, 318);
+const isoRoundTrip = game.screenWorld(isoSample.x, isoSample.y);
+assert.ok(Math.abs(isoRoundTrip.x - 522) < 1e-9 && Math.abs(isoRoundTrip.y - 318) < 1e-9, 'isometric pointer projection is reversible');
 assert.equal(game.state, 'title', 'title screen boots without a player crash');
 game.startGame();
 assert.equal(game.state, 'play');
@@ -103,7 +106,9 @@ game.startGame();
 for (let floor = 0; floor < 6; floor++) {
   assert.equal(game.level, floor);
   assert.equal(game.state, 'play');
+  assert.doesNotThrow(() => game.render(), `floor ${floor + 1} scene renders`);
   for (const enemy of [...game.enemies]) game.killEnemy(enemy);
+  if (floor === 0) assert.ok(game.deathAnimations.length > 0, 'creatures visibly enter their death animation');
   if (floor === 1) {
     for (const brazier of game.braziers) {
       game.player.x = brazier.x; game.player.y = brazier.y;
@@ -126,6 +131,7 @@ assert.equal(game.enemies.length, 1);
 assert.equal(game.enemies[0].type, 'warden');
 
 // Cinder art and the final boss draw in Canvas without undefined references.
+game.player.avatar = 'sentinel';
 game.spawnEnemy('cinder', 780, 300);
 assert.doesNotThrow(() => game.render());
 

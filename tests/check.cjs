@@ -7,6 +7,9 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const match = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!match) throw new Error('Could not find the self-contained game script.');
+if (/\bsetTimeout\s*\(|\bsetInterval\s*\(/.test(match[1])) {
+  throw new Error('Game delays and music scheduling must not rely on browser timers.');
+}
 const file = path.join(os.tmpdir(), `emberdeep-script-${process.pid}.js`);
 try {
   fs.writeFileSync(file, match[1]);
